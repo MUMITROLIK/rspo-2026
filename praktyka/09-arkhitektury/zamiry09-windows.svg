@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370"><title>Практична 09 · Власні заміри Windows</title><rect width="100%" height="100%" fill="#f3f7fa"/><g font-family="Segoe UI, sans-serif" fill="#17283c"><text x="450" y="34" text-anchor="middle" font-size="21">Практична 09 · Власні заміри Windows</text>
+<path stroke="#64748b" d="M 60 90 V 295 H 410" fill="none"/>
+<text x="235" y="67" text-anchor="middle" font-size="16">Пропускна здатність, запитів/с</text>
+<text x="90.0" y="318" text-anchor="middle" font-size="13">1</text>
+<text x="90.0" y="161.57988475641696" text-anchor="middle" font-size="13">114</text>
+<text x="186.66666666666669" y="318" text-anchor="middle" font-size="13">2</text>
+<text x="186.66666666666669" y="117.55159769512832" text-anchor="middle" font-size="13">155</text>
+<text x="283.33333333333337" y="318" text-anchor="middle" font-size="13">4</text>
+<text x="283.33333333333337" y="112.18229439497117" text-anchor="middle" font-size="13">160</text>
+<text x="380.0" y="318" text-anchor="middle" font-size="13">8</text>
+<text x="380.0" y="105.7391304347826" text-anchor="middle" font-size="13">166</text>
+<polyline points="90.0,172.57988475641696 186.66666666666669,128.55159769512832 283.33333333333337,123.18229439497117 380.0,116.7391304347826" stroke="#25558a" fill="none" stroke-width="2"/>
+<circle cx="90.0" cy="172.57988475641696" r="5" fill="#25558a"/>
+<circle cx="186.66666666666669" cy="128.55159769512832" r="5" fill="#25558a"/>
+<circle cx="283.33333333333337" cy="123.18229439497117" r="5" fill="#25558a"/>
+<circle cx="380.0" cy="116.7391304347826" r="5" fill="#25558a"/>
+<text x="235" y="343" text-anchor="middle" font-size="13">Одночасних клієнтів</text>
+<path stroke="#64748b" d="M 500 90 V 295 H 850" fill="none"/>
+<text x="675" y="67" text-anchor="middle" font-size="16">Медіана затримки, мс</text>
+<text x="530.0" y="318" text-anchor="middle" font-size="13">1</text>
+<text x="530.0" y="256.67699624853674" text-anchor="middle" font-size="13">7.23</text>
+<text x="626.6666666666666" y="318" text-anchor="middle" font-size="13">2</text>
+<text x="626.6666666666666" y="240.27563576702215" text-anchor="middle" font-size="13">11.57</text>
+<text x="723.3333333333334" y="318" text-anchor="middle" font-size="13">4</text>
+<text x="723.3333333333334" y="192.39424468389083" text-anchor="middle" font-size="13">24.24</text>
+<text x="820.0" y="318" text-anchor="middle" font-size="13">8</text>
+<text x="820.0" y="105.7391304347826" text-anchor="middle" font-size="13">47.17</text>
+<polyline points="530.0,267.67699624853674 626.6666666666666,251.27563576702215 723.3333333333334,203.39424468389083 820.0,116.7391304347826" stroke="#a3482e" fill="none" stroke-width="2"/>
+<circle cx="530.0" cy="267.67699624853674" r="5" fill="#a3482e"/>
+<circle cx="626.6666666666666" cy="251.27563576702215" r="5" fill="#a3482e"/>
+<circle cx="723.3333333333334" cy="203.39424468389083" r="5" fill="#a3482e"/>
+<circle cx="820.0" cy="116.7391304347826" r="5" fill="#a3482e"/>
+<text x="675" y="343" text-anchor="middle" font-size="13">Одночасних клієнтів</text>
+</g></svg>

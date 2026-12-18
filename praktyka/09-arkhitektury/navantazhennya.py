@@ -22,6 +22,10 @@ import uuid
 HOST = "127.0.0.1"
 
 
+class VidmovaSluzhby(ConnectionError):
+    """Мережа повернула JSON, але службова операція не виконана."""
+
+
 def odyn_zapyt(port, zapyt, taimaut):
     s = socket.create_connection((HOST, port), timeout=taimaut)
     try:
@@ -32,7 +36,10 @@ def odyn_zapyt(port, zapyt, taimaut):
         ryadok = f.readline()
         if not ryadok:
             raise ConnectionError("з'єднання закрито без відповіді")
-        return json.loads(ryadok.decode())
+        vidpovid = json.loads(ryadok.decode())
+        if vidpovid.get("status") != "ok":
+            raise VidmovaSluzhby(vidpovid.get("chomu", "служба не підтвердила запис"))
+        return vidpovid
     finally:
         s.close()
 

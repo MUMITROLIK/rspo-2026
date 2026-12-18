@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370"><title>Практична 10 · Штучна затримка 5 мс</title><rect width="100%" height="100%" fill="#f3f7fa"/><g font-family="Segoe UI, sans-serif" fill="#17283c"><text x="450" y="34" text-anchor="middle" font-size="21">Практична 10 · Штучна затримка 5 мс</text>
+<path stroke="#64748b" d="M 60 90 V 295 H 410" fill="none"/>
+<text x="235" y="67" text-anchor="middle" font-size="16">Повний час, с</text>
+<rect x="72.0" y="116.7391304347826" width="36" height="178.2608695652174" rx="3" fill="#25558a"/>
+<text x="90.0" y="318" text-anchor="middle" font-size="13">1</text>
+<text x="90.0" y="105.7391304347826" text-anchor="middle" font-size="13">8.89</text>
+<rect x="217.0" y="241.6621020198562" width="36" height="53.337897980143794" rx="3" fill="#25558a"/>
+<text x="235.0" y="318" text-anchor="middle" font-size="13">10</text>
+<text x="235.0" y="230.6621020198562" text-anchor="middle" font-size="13">2.66</text>
+<rect x="362.0" y="239.05536264488677" width="36" height="55.94463735511323" rx="3" fill="#25558a"/>
+<text x="380.0" y="318" text-anchor="middle" font-size="13">100</text>
+<text x="380.0" y="228.05536264488677" text-anchor="middle" font-size="13">2.79</text>
+<text x="235" y="343" text-anchor="middle" font-size="13">Рядків у задачі</text>
+<path stroke="#64748b" d="M 500 90 V 295 H 850" fill="none"/>
+<text x="675" y="67" text-anchor="middle" font-size="16">Час розсилки, с</text>
+<rect x="512.0" y="116.73913043478257" width="36" height="178.26086956521743" rx="3" fill="#a3482e"/>
+<text x="530.0" y="318" text-anchor="middle" font-size="13">1</text>
+<text x="530.0" y="105.73913043478257" text-anchor="middle" font-size="13">4.42</text>
+<rect x="657.0" y="277.25457407043086" width="36" height="17.745425929569137" rx="3" fill="#a3482e"/>
+<text x="675.0" y="318" text-anchor="middle" font-size="13">10</text>
+<text x="675.0" y="266.25457407043086" text-anchor="middle" font-size="13">0.44</text>
+<rect x="802.0" y="293.3867794609483" width="36" height="1.6132205390517242" rx="3" fill="#a3482e"/>
+<text x="820.0" y="318" text-anchor="middle" font-size="13">100</text>
+<text x="820.0" y="282.3867794609483" text-anchor="middle" font-size="13">0.04</text>
+<text x="675" y="343" text-anchor="middle" font-size="13">Рядків у задачі</text>
+</g></svg>

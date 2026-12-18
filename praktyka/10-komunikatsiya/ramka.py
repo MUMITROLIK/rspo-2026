@@ -1,54 +1,35 @@
-"""Рамка повідомлення: як відділити одне повідомлення від наступного в потоці TCP.
-
-Формат: 4 байти довжини (big-endian) + JSON у UTF-8.
-
-    nadislaty(sock, {"dia": "stan"})
-    vidpovid = otrymaty(sock)
-
-`nadislaty` написано правильно. `otrymaty` — **наївно**, як пишуть у першому
-прикладі з інтернету, і саме її ви виправляєте на кроці 1.
-Перевірка: `python perevirka_ramky.py`.
-
-Цей файл імпортують `koordynator.py`, `pratsivnyk.py` і `sposterigach.py`.
-Брокер має власну рамку й від цього файлу не залежить.
-"""
-
+"""Одна довжина uint32 big-endian і рівно стільки байтів JSON UTF-8."""
 import json
 import os
 import socket
 import struct
 
-HOST = os.environ.get("BROKER_HOST", "127.0.0.1")   # у контейнерах — ім'я служби брокера
-
+HOST = os.environ.get("BROKER_HOST", "127.0.0.1")
+HEADER = struct.Struct(">I")
 
 def nadislaty(sock, obj):
-    """Повідомлення = довжина (4 байти) + сам JSON. sendall, а не send: send може
-    відправити лише частину й повернути, скільки встиг."""
-    dani = json.dumps(obj, ensure_ascii=False).encode()
-    sock.sendall(struct.pack(">I", len(dani)) + dani)
+    data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    sock.sendall(HEADER.pack(len(data)) + data)
 
+def otrymaty_rivno(sock, n):
+    """Не з'їсти байти наступної рамки й не зациклитися після EOF."""
+    data = bytearray()
+    while len(data) < n:
+        part = sock.recv(min(65536, n - len(data)))
+        if not part:
+            raise ConnectionError(f"з'єднання закрито: отримано {len(data)} з {n} байтів")
+        data.extend(part)
+    return data
 
 def otrymaty(sock):
-    """⚠️ НАІВНА ВЕРСІЯ — виправити на кроці 1.
-
-    Має повернути рівно ОДНЕ повідомлення (dict), яке надіслала `nadislaty`.
-    Якщо з'єднання закрилось посеред повідомлення — підняти ConnectionError.
-    """
-    dani = sock.recv(65536)
-    if not dani:
-        raise ConnectionError("з'єднання закрито")
-    return json.loads(dani[4:].decode())
-
-
-# --------------------------------------------------------- зручні обгортки
+    (n,) = HEADER.unpack(otrymaty_rivno(sock, HEADER.size))
+    return json.loads(otrymaty_rivno(sock, n).decode("utf-8"))
 
 def pidkliuchytys(port, taimaut=None):
-    sock = socket.create_connection((HOST, port), timeout=taimaut)
-    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    sock = socket.create_connection((HOST,port),timeout=taimaut)
+    sock.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
     return sock
 
-
 def zapyt(sock, obj):
-    """Надіслати запит і дочекатись відповіді — синхронно, як RPC."""
-    nadislaty(sock, obj)
+    nadislaty(sock,obj)
     return otrymaty(sock)
